@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+if [ -x "$ROOT/target/debug/triage" ]; then
+  "$ROOT/target/debug/triage" "$@"
+elif [ -x "$ROOT/target/release/triage" ]; then
+  "$ROOT/target/release/triage" "$@"
+else
+  cargo run --manifest-path "$ROOT/Cargo.toml" -- "$@"
+fi
